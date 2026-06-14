@@ -1933,7 +1933,11 @@
         <configuration>
           <excludes>
             <exclude>.m2/**</exclude>
-            <eclude>.gitattributes</eclude>
+            <exclude>.maven/**</exclude>
+            <exclude>.devcontainer/**</exclude>
+            <exclude>.doc/**</exclude>
+            <exclude>.gitattributes</exclude>
+            <exclude>AGENTS.md</exclude>pom.xml 
             <exclude>*.patch</exclude>
             <exclude>**/pull_request_template.md</exclude>
             <exclude>data/**</exclude>

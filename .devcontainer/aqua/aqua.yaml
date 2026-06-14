@@ -1,0 +1,12 @@
+# Aqua configuration currently unused - all packages installed via apt in Dockerfile
+# If you need to add CLI tools in the future, configure them here
+# See: https://aquaproj.github.io/docs/
+
+registries:
+  - type: standard
+    ref: v4.233.0
+
+packages: []
+  # Example: Add CLI tools that aren't in apt repos
+  # - name: cli-org/cli-tool
+  #   version: v1.0.0

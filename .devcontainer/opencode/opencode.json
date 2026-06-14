@@ -1,0 +1,115 @@
+{
+  "provider": {
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio (local)",
+      "options": {
+        "baseURL": "${LM_STUDIO_BASE_URL}",
+        "apiKey": "${LM_STUDIO_API_KEY}"
+      },
+      "models": {
+        "qwen/qwen3.5-9b": {
+          "name": "Qwen 3.5 9B"
+        },
+        "openai/gpt-oss-20b": {
+          "name": "GPT OSS 20B"
+        },
+        "qwen/qwen3.6-27b": {
+          "name": "Qwen3.6 27B"
+        }
+      }
+    }
+  },
+  "model": "lmstudio/qwen/qwen3.6-27b",
+  "logLevel": "INFO",
+  "mcp": {
+    "code-index": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "code-index-mcp",
+        "--project-path",
+        "/workspaces/hive"
+      ] 
+    },
+    "jarp": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "jarp-mcp"
+      ] 
+    },
+    "filesystem": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/workspaces/"
+      ]
+    },
+    "git": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "uvx",
+        "mcp-server-git",
+        "--repository",
+        "/workspaces/"
+      ]
+    },
+    "memory": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "fetch": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "mcp-server-fetch"
+      ]
+    },
+    "ripgrep": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "mcp-ripgrep@latest"
+      ]
+    }
+  },
+  "tools": {
+    "*": true
+  },
+  "permission": {
+    "*": "allow",
+    "edit": "ask",
+    "write": "ask",
+    "apply_patch": "ask",
+    "bash": "ask",
+    "filesystem_write_file": "ask",
+    "filesystem_edit_file": "ask",
+    "filesystem_create_directory": "ask",
+    "filesystem_move_file": "ask"
+  }
+}

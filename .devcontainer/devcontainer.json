@@ -1,0 +1,95 @@
+{
+  "name": "Apache Hive",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  // Log in as the non-root user we created
+  "remoteUser": "vscode",
+
+  // Docker run arguments
+  "runArgs": [
+    // Forces Rancher Desktop to route host networks out smoothly on Linux/macOS
+    "--add-host=host.docker.internal:host-gateway",
+    // Load local environment variables (gitignored), create .env.local if not exists
+    "--env-file=${localWorkspaceFolder}/.devcontainer/.env.local"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "workbench.colorTheme": "Dracula Theme",
+        "editor.fontFamily": "'Fira Code', 'Cascadia Code', Consolas, monospace",
+        "editor.fontSize": 12,
+        "editor.fontLigatures": true,
+        // Point VS Code explicitly to the Temurin JDK path
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-21",
+            "path": "/opt/java/openjdk",
+            "default": true
+          }
+        ],
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "java.jdt.ls.maven.userSettings": "${containerWorkspaceFolder}/.vscode/.m2/settings.xml",
+        "maven.settings.localRepo": "${containerWorkspaceFolder}/.maven/repository",
+
+        // Store Java language server workspace data in project to avoid reindexing
+        "java.jdt.ls.java.home": "/opt/java/openjdk",
+        "java.server.launchMode": "Standard",
+        "java.jdt.ls.workspace": "${containerWorkspaceFolder}/.jdt-ls-workspace",
+        "java.configuration.maven.userSettings": "${containerWorkspaceFolder}/.vscode/.m2/settings.xml",
+        "java.jdt.ls.vmargs": "-Xmx4G -XX:+UseG1GC -Dlog.level=ALL",
+        
+        // disable autobuild for Java Lang Server
+         "java.autobuild.enabled": false
+      },
+      "extensions": [
+        // --- JAVA CORE ---
+        //"oracle.oracle-java",
+        //"seanmcshane.jar-viewer-and-decompiler",
+
+        "vscjava.vscode-gradle",
+        "vscjava.vscode-maven",
+        "redhat.java",
+        "vscjava.vscode-java-test",
+        "vscjava.vscode-java-debug",
+        "vscjava.vscode-java-dependency",
+
+        // --- HIVE & SPARK DEVELOPMENT ---
+        "qwtel.sqlite-viewer",            // View local metastores
+        "mtxr.sqltools",                  // SQL Database client framework
+        "mechatroner.rainbow-csv",        // View raw HDFS data dumps (CSV/TSV)
+        "johnpapa.vscode-peacock",        // Distinguish big data containers visually
+
+        // --- DATA FORMATS & SCHEMAS (Avro, Parquet, Protocol Buffers) ---
+        "orand.blueprint-avro",           // Apache Avro schema syntax highlighting
+        "dvp.vscode-parquet-viewer",      // View and inspect Parquet files
+        "DrBlury.protobuf-vsc",           // Protocol Buffers support (actively maintained successor to vscode-proto3)
+
+        // --- INFRASTRUCTURE & CONFIG (Hadoop XMLs / Docker clusters) ---
+        "redhat.vscode-xml",              // Edit core-site.xml, hdfs-site.xml, hive-site.xml
+        "ms-azuretools.vscode-docker",    // Manage multi-node Hadoop/Hive test clusters
+
+        // --- CODE QUALITY & PRODUCTIVITY ---
+        "sonarsource.sonarlint-vscode",   // Code quality and security analysis
+        "eamodio.gitlens",                 // Enhanced Git integration
+
+        "dracula-theme.theme-dracula"
+      ]
+    }
+  },
+
+  "remoteEnv": {
+    "JAVA_HOME": "/opt/java/openjdk",
+    // Maven local repository in project directory to persist artifacts
+    "MAVEN_OPTS": "-Dmaven.repo.local=${containerWorkspaceFolder}/.maven/repository",
+    // OpenCode config directory
+    "OPENCODE_CONFIG_DIR": "/home/vscode/.opencode"
+  },
+
+  // Run post-create setup script
+  "postCreateCommand": "./.devcontainer/scripts/post-create.sh"
+
+}
